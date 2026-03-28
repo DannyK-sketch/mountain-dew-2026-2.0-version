@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Dew 2026 | Enter the Dew</title>
+    
+    <!-- 
+    ========================================================================
+      COMPONENT LIBRARY & ASSET SWAPPING GUIDE
+    ========================================================================
+      1. HERO BACKGROUND VIDEO:
+         Find <video id="hero-vid">. Swap the <source src="..."> with your 
+         production 4K AWS/S3 URL. Keep 'muted loop playsinline' for autoplay.
+
+      2. GSAP PARALLAX MOUNTAINS:
+         Find <svg class="wpa-layer">. Replace the <path> elements with 
+         your official 2026 Brand Vector Mountain paths.
+      
+      3. BENTO BOX VIDEOS:
+         Find <video class="bento-vid">. Swap the 'poster' attribute with 
+         high-res Unsplash IDs and the 'src' with your compressed marketing 
+         clip URLs (e.g., MP4/WebM).
+         
+      4. FLAVOR LAB IMAGES:
+         Find <img class="flavor-can">. Replace src with high-fidelity 
+         transparent PNGs/WebP 3D renders of the 2026 cans.
+    ========================================================================
+    -->
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration & CSS Variable Mapping -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dew-neon': '#C4FF00',
+                        'mountain-deep': '#004B23',
+                        /* Dynamic Theme Variables */
+                        'theme-primary': 'var(--color-primary)',
+                        'theme-secondary': 'var(--color-secondary)',
+                        'theme-bg': 'var(--color-bg)',
+                        'theme-surface': 'var(--color-surface)'
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                    },
+                    screens: {
+                        'fold': '280px',   /* Foldable devices */
+                        '4k': '2560px',    /* Ultra-wide / 4K displays */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variable Roots (Default: Original Dew) */
+        :root {
+            --color-primary: #C4FF00;
+            --color-secondary: #004B23;
+            --color-bg: #050a06;
+            --color-surface: rgba(0, 75, 35, 0.4);
+        }
+
+        /* Smooth Theme Transitioning */
+        body {
+            background-color: var(--color-bg);
+            color: white;
+            transition: background-color 0.8s ease;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Liquid Fill CTA Button */
+        .btn-liquid {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+        .btn-liquid::before {
+            content: '';
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-primary);
+            z-index: -1;
+            transition: bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 50% 50% 0 0;
+        }
+        .btn-liquid:hover::before {
+            bottom: 0;
+            border-radius: 0;
+        }
+        .btn-liquid:hover {
+            color: var(--color-bg) !important;
+        }
+
+        /* Neon Glow Secondary CTA */
+        .btn-neon {
+            border: 2px solid var(--color-primary);
+            color: white;
+            box-shadow: 0 0 10px transparent;
+            transition: all 0.3s ease;
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 20px var(--color-primary), inset 0 0 10px var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: var(--color-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.8s ease;
+        }
+
+        /* Horizontal Snap Scroll Utilities */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Map Pulse Nodes */
+        .pulse-node { transform-origin: center; }
+    </style>
+</head>
+<body class="antialiased selection:bg-theme-primary selection:text-theme-bg">
+
+    <!-- Fixed Header -->
+    <header class="fixed w-full top-0 z-50 glass-panel border-b-0">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" class="font-display font-black text-2xl tracking-tight text-white uppercase flex items-center gap-2">
+                <svg class="w-8 h-8 text-theme-primary transition-colors duration-800" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    <path d="M16 8c-2.21 0-4 1.79-4 4 0 2.21 1.79 4 4 4s4-1.79 4-4c0-2.21-1.79-4-4-4zm-1 5.5v-3h2v3h-2zM8 16c2.21 0 4-1.79 4-4 0-2.21-1.79-4-4-4s-4 1.79-4 4c0 2.21 1.79 4 4 4zm1-5.5h2v3H9v-3z"/>
+                </svg>
+                Mtn Dew
+            </a>
+            <nav class="hidden md:flex gap-8">
+                <a href="#flavor-lab" class="text-sm font-bold uppercase tracking-widest hover:text-theme-primary transition-colors">Flavor Lab</a>
+                <a href="#media" class="text-sm font-bold uppercase tracking-widest hover:text-theme-primary transition-colors">The Network</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PHASE 1: Cinematic Foundation (Hero Section) -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- 4K Background Video Placeholder -->
+        <video id="hero-vid" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-60">
+            <source src="https://cdn.pixabay.com/video/2021/08/04/83864-584737080_large.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-theme-bg via-transparent to-theme-bg/50 z-10 transition-colors duration-800"></div>
+
+        <!-- Parallax SVG Mountains -->
+        <svg class="absolute bottom-0 w-full h-[50vh] object-cover z-20 gsap-mountain opacity-80" style="fill: var(--color-secondary); transition: fill 0.8s ease;" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path d="M0,224L60,202.7C120,181,240,139,360,133.3C480,128,600,160,720,186.7C840,213,960,235,1080,218.7C1200,203,1320,149,1380,122.7L1440,96L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+
+        <!-- Floating Glassmorphism Brand Centerpiece -->
+        <div class="relative z-30 text-center flex flex-col items-center max-w-5xl px-4 gsap-hero-content">
+            <div class="glass-panel px-10 py-12 md:px-20 md:py-16 rounded-[3rem] shadow-2xl mb-8 flex flex-col items-center transform hover:scale-[1.02] transition-transform duration-500">
+                <svg class="w-20 h-20 md:w-28 md:h-28 text-theme-primary mb-6 drop-shadow-lg transition-colors duration-800" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    <path d="M16 8c-2.21 0-4 1.79-4 4 0 2.21 1.79 4 4 4s4-1.79 4-4c0-2.21-1.79-4-4-4zm-1 5.5v-3h2v3h-2zM8 16c2.21 0 4-1.79 4-4 0-2.21-1.79-4-4-4s-4 1.79-4 4c0 2.21 1.79 4 4 4zm1-5.5h2v3H9v-3z"/>
+                </svg>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-display font-black tracking-tighter leading-none mb-4 text-white drop-shadow-2xl">
+                    MOUNTAIN <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">DEW</span>
+                </h1>
+                <p class="text-xl md:text-2xl font-medium text-gray-200 uppercase tracking-widest mt-4">Outdoorsy Optimism. Est 2026.</p>
+            </div>
+
+            <!-- CTA Group -->
+            <div class="flex flex-col sm:flex-row gap-6 w-full max-w-md sm:max-w-none justify-center">
+                <a href="#flavor-lab" class="btn-liquid bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3">
+                    Enter the Dew
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+                <button class="btn-neon bg-transparent px-10 py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg>
+                    The 2026 Film
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 2: Horizontal Snap-Scroll Flavor Lab -->
+    <!-- Dynamically triggers :root CSS variables via Intersection Observer -->
+    <section id="flavor-lab" class="relative w-full h-screen flex overflow-x-auto snap-x snap-mandatory hide-scrollbar">
+        
+        <!-- Flavor 1: Original -->
+        <article class="flavor-slide min-w-full h-full snap-center flex flex-col md:flex-row items-center justify-center p-8 lg:p-24 relative"
+                 data-primary="#C4FF00" 
+                 data-secondary="#004B23" 
+                 data-bg="#050a06"
+                 data-surface="rgba(0, 75, 35, 0.4)">
+            <div class="flex-1 text-center md:text-left z-10 gsap-fade-up">
+                <span class="text-theme-primary font-bold tracking-[0.3em] uppercase mb-4 block">The Classic</span>
+                <h2 class="text-6xl md:text-8xl lg:text-9xl font-display font-black mb-6">ORIGINAL</h2>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-xl mb-10 leading-relaxed">The refreshing citrus blast that started it all. Your ultimate trail companion.</p>
+                <button class="btn-liquid border border-theme-primary text-white px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_15px_var(--color-primary)]">Quick Add to Pack</button>
+            </div>
+            <div class="flex-1 flex justify-center mt-12 md:mt-0 relative z-10">
+                <div class="w-64 h-96 md:w-80 md:h-[30rem] rounded-full bg-gradient-to-t from-theme-secondary to-theme-primary opacity-40 blur-3xl absolute -z-10 animate-pulse"></div>
+                <!-- Image Placeholder -->
+                <div class="flavor-can w-48 h-80 md:w-64 md:h-[28rem] glass-panel rounded-t-2xl rounded-b-3xl border-2 border-theme-primary/50 flex items-center justify-center shadow-2xl">
+                    <span class="font-display font-black text-vertical -rotate-90 text-4xl tracking-widest text-white/50">ORIGINAL</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Flavor 2: Code Red -->
+        <article class="flavor-slide min-w-full h-full snap-center flex flex-col md:flex-row items-center justify-center p-8 lg:p-24 relative"
+                 data-primary="#FF5400" 
+                 data-secondary="#800000" 
+                 data-bg="#0a0303"
+                 data-surface="rgba(128, 0, 0, 0.4)">
+            <div class="flex-1 text-center md:text-left z-10">
+                <span class="text-theme-primary font-bold tracking-[0.3em] uppercase mb-4 block">The Rush</span>
+                <h2 class="text-6xl md:text-8xl lg:text-9xl font-display font-black mb-6">CODE RED</h2>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-xl mb-10 leading-relaxed">A rush of cherry flavor crafted for the boldest hikes and highest peaks.</p>
+                <button class="btn-liquid border border-theme-primary text-white px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_15px_var(--color-primary)]">Quick Add to Pack</button>
+            </div>
+            <div class="flex-1 flex justify-center mt-12 md:mt-0 relative z-10">
+                <div class="w-64 h-96 md:w-80 md:h-[30rem] rounded-full bg-gradient-to-t from-theme-secondary to-theme-primary opacity-40 blur-3xl absolute -z-10 animate-pulse"></div>
+                <!-- Image Placeholder -->
+                <div class="flavor-can w-48 h-80 md:w-64 md:h-[28rem] glass-panel rounded-t-2xl rounded-b-3xl border-2 border-theme-primary/50 flex items-center justify-center shadow-2xl">
+                    <span class="font-display font-black text-vertical -rotate-90 text-4xl tracking-widest text-white/50">CODE RED</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Flavor 3: Baja Blast -->
+        <article class="flavor-slide min-w-full h-full snap-center flex flex-col md:flex-row items-center justify-center p-8 lg:p-24 relative"
+                 data-primary="#00E5FF" 
+                 data-secondary="#004D40" 
+                 data-bg="#020808"
+                 data-surface="rgba(0, 77, 64, 0.4)">
+            <div class="flex-1 text-center md:text-left z-10">
+                <span class="text-theme-primary font-bold tracking-[0.3em] uppercase mb-4 block">The Oasis</span>
+                <h2 class="text-6xl md:text-8xl lg:text-[7rem] font-display font-black mb-6 leading-none">BAJA BLAST</h2>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-xl mb-10 leading-relaxed">A tropical lime storm. Best enjoyed by the lake with your crew.</p>
+                <button class="btn-liquid border border-theme-primary text-white px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_15px_var(--color-primary)]">Quick Add to Pack</button>
+            </div>
+            <div class="flex-1 flex justify-center mt-12 md:mt-0 relative z-10">
+                <div class="w-64 h-96 md:w-80 md:h-[30rem] rounded-full bg-gradient-to-t from-theme-secondary to-theme-primary opacity-40 blur-3xl absolute -z-10 animate-pulse"></div>
+                <!-- Image Placeholder -->
+                <div class="flavor-can w-48 h-80 md:w-64 md:h-[28rem] glass-panel rounded-t-2xl rounded-b-3xl border-2 border-theme-primary/50 flex items-center justify-center shadow-2xl">
+                    <span class="font-display font-black text-vertical -rotate-90 text-4xl tracking-widest text-white/50 whitespace-nowrap">BAJA BLAST</span>
+                </div>
+            </div>
+        </article>
+        
+        <!-- Scroll Indicator overlay for Flavor Lab -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-4 text-white/50 z-20 pointer-events-none">
+            <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <span class="text-sm font-bold tracking-[0.2em] uppercase">Swipe Flavors</span>
+            <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </div>
+    </section>
+
+    <!-- PHASE 3: Immersive Media & Conversion Engineering -->
+    <section id="media" class="py-32 px-4 sm:px-6 lg:px-8 max-w-[100rem] mx-auto">
+        <div class="text-center mb-20 gsap-zoom-scroll">
+            <h2 class="text-5xl md:text-7xl font-display font-black mb-6">The <span class="text-theme-primary transition-colors duration-800">Network.</span></h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">Immerse yourself in the lifestyle. Hover to explore.</p>
+        </div>
+
+        <!-- Bento Box Video Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px] md:auto-rows-[400px]">
+            
+            <!-- Video 1 (Large) -->
+            <div class="md:col-span-2 relative rounded-3xl overflow-hidden group glass-panel border border-white/10 gsap-fade-up">
+                <!-- Video auto-plays on hover via JS -->
+                <video class="bento-vid absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" muted loop playsinline poster="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                    <source src="https://cdn.pixabay.com/video/2020/05/25/40141-424754406_large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 z-10">
+                    <span class="bg-theme-primary text-theme-bg px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 inline-block">Featured</span>
+                    <h3 class="text-3xl font-display font-bold text-white mb-2">The Hike</h3>
+                    <p class="text-gray-300">Conquering the switchbacks with ice-cold fuel.</p>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="relative rounded-3xl overflow-hidden group glass-panel border border-white/10 gsap-fade-up" style="transition-delay: 100ms;">
+                <video class="bento-vid absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" muted loop playsinline poster="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                    <source src="https://cdn.pixabay.com/video/2021/08/21/85820-591742468_large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 z-10">
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">The Chill</h3>
+                    <p class="text-gray-300 text-sm">Campfire vibes only.</p>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="relative rounded-3xl overflow-hidden group glass-panel border border-white/10 gsap-fade-up" style="transition-delay: 200ms;">
+                <video class="bento-vid absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" muted loop playsinline poster="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                    <source src="https://cdn.pixabay.com/video/2019/04/10/22671-330689885_large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 z-10">
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">The Refresh</h3>
+                    <p class="text-gray-300 text-sm">River cooling techniques.</p>
+                </div>
+            </div>
+            
+            <!-- Map Component (Dew Locator) -->
+            <div class="md:col-span-2 relative rounded-3xl overflow-hidden glass-panel border border-white/10 gsap-fade-up p-8 flex flex-col md:flex-row items-center gap-8" style="transition-delay: 300ms;">
+                <div class="flex-1 z-10">
+                    <h3 class="text-3xl font-display font-bold text-white mb-4 flex items-center gap-3">
+                        <svg class="w-8 h-8 text-theme-primary transition-colors duration-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Dew Locator
+                    </h3>
+                    <p class="text-gray-300 mb-8 max-w-sm">Live network of local trailheads and outposts stocked with the newest drops.</p>
+                    <button class="btn-neon w-full md:w-auto bg-transparent px-8 py-3 rounded-full font-bold">Find Near Me</button>
+                </div>
+                
+                <!-- Stylized SVG Map with Pulsing Nodes -->
+                <div class="flex-1 w-full h-full min-h-[200px] relative flex items-center justify-center opacity-80">
+                    <!-- Simplified abstract US Map shape for aesthetic -->
+                    <svg viewBox="0 0 800 500" class="w-full h-auto drop-shadow-2xl" fill="none" stroke="var(--color-primary)" stroke-width="2" style="transition: stroke 0.8s ease;">
+                        <path d="M100,100 Q300,50 600,100 T750,250 Q700,450 400,450 T50,300 Z" fill="rgba(255,255,255,0.02)"/>
+                        <!-- Pulse Nodes (Cities) -->
+                        <g class="text-theme-primary" style="transition: color 0.8s ease;">
+                            <!-- Node 1 -->
+                            <circle cx="150" cy="180" r="6" fill="currentColor"/>
+                            <circle cx="150" cy="180" r="16" fill="currentColor" class="animate-ping opacity-50 pulse-node"/>
+                            <!-- Node 2 -->
+                            <circle cx="350" cy="280" r="8" fill="currentColor"/>
+                            <circle cx="350" cy="280" r="20" fill="currentColor" class="animate-ping opacity-40 pulse-node" style="animation-delay: 0.5s;"/>
+                            <!-- Node 3 -->
+                            <circle cx="650" cy="150" r="5" fill="currentColor"/>
+                            <circle cx="650" cy="150" r="14" fill="currentColor" class="animate-ping opacity-60 pulse-node" style="animation-delay: 1s;"/>
+                            <!-- Node 4 -->
+                            <circle cx="550" cy="380" r="7" fill="currentColor"/>
+                            <circle cx="550" cy="380" r="18" fill="currentColor" class="animate-ping opacity-50 pulse-node" style="animation-delay: 0.2s;"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="glass-panel border-t border-white/10 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm font-medium text-gray-400">
+            <div class="font-display font-bold text-white text-xl tracking-widest uppercase">Mtn Dew <span class="text-theme-primary transition-colors duration-800">'26</span></div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-theme-primary transition-colors">Privacy</a>
+                <a href="#" class="hover:text-theme-primary transition-colors">Terms</a>
+                <a href="#" class="hover:text-theme-primary transition-colors">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & Core Logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // ==========================================
+            // 1. GSAP Hero Parallax & Entrances
+            // ==========================================
+            gsap.from(".gsap-hero-content", {
+                y: 60, opacity: 0, duration: 1.5, ease: "power4.out", delay: 0.5
+            });
+
+            gsap.to(".gsap-mountain", {
+                y: 150, // pushes mountains down slightly on scroll
+                ease: "none",
+                scrollTrigger: { trigger: ".gsap-hero-content", start: "top top", end: "bottom top", scrub: true }
+            });
+
+            // ==========================================
+            // 2. Bento Box Scroll Animations
+            // ==========================================
+            gsap.from(".gsap-fade-up", {
+                scrollTrigger: { trigger: "#media", start: "top 75%" },
+                y: 80, opacity: 0, duration: 1, stagger: 0.15, ease: "back.out(1.2)"
+            });
+
+            gsap.from(".gsap-zoom-scroll", {
+                scrollTrigger: { trigger: "#media", start: "top 85%" },
+                scale: 0.9, opacity: 0, duration: 1, ease: "power3.out"
+            });
+
+            // ==========================================
+            // 3. Dynamic Theme Switching (Horizontal Snap)
+            // ==========================================
+            const flavorSlides = document.querySelectorAll('.flavor-slide');
+            const root = document.documentElement;
+
+            // Intersection Observer detects which slide is centrally visible
+            const observerOptions = {
+                root: document.querySelector('#flavor-lab'),
+                threshold: 0.6 // Slide must be 60% visible to trigger theme change
+            };
+
+            const themeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const primary = entry.target.getAttribute('data-primary');
+                        const secondary = entry.target.getAttribute('data-secondary');
+                        const bg = entry.target.getAttribute('data-bg');
+                        const surface = entry.target.getAttribute('data-surface');
+
+                        // Inject new CSS Variables globally
+                        root.style.setProperty('--color-primary', primary);
+                        root.style.setProperty('--color-secondary', secondary);
+                        root.style.setProperty('--color-bg', bg);
+                        root.style.setProperty('--color-surface', surface);
+                    }
+                });
+            }, observerOptions);
+
+            flavorSlides.forEach(slide => themeObserver.observe(slide));
+
+            // ==========================================
+            // 4. Bento Box Video High-Response Hovers
+            // ==========================================
+            const bentoVideos = document.querySelectorAll('.bento-vid');
+            
+            bentoVideos.forEach(vid => {
+                // Pause automatically on load (poster shows)
+                vid.pause();
+                
+                vid.parentElement.addEventListener('mouseenter', () => {
+                    // Play on hover
+                    let playPromise = vid.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(error => { /* Autoplay prevented handling */ });
+                    }
+                });
+
+                vid.parentElement.addEventListener('mouseleave', () => {
+                    // Pause and reset
+                    vid.pause();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
